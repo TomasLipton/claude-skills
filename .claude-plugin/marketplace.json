@@ -1,0 +1,17 @@
+{
+  "name": "tomaslipton-skills",
+  "owner": {
+    "name": "Thomas Lipton"
+  },
+  "metadata": {
+    "description": "Личные скиллы Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "my-skills",
+      "source": "./plugins/my-skills",
+      "description": "Личные скиллы: coordinator (чат-координатор, который только обсуждает и раздаёт задачи подчатам)",
+      "version": "1.0.0"
+    }
+  ]
+}
