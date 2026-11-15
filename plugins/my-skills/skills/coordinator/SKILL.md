@@ -17,6 +17,7 @@ disable-model-invocation: true
 ## 2. Каждая задача идёт в новый подчат
 
 - Запускай через `start_session`. Если подчат будет писать код, ему нужен свой worktree (`use_worktree: true`).
+- Перед тем как создавать worktree для подчата (`start_session` с worktree, `EnterWorktree`, `git worktree add`), обнови базовую ветку с remote (сам ты git не запускаешь, поручи это сабагенту по пункту 3): в репозитории `git fetch --prune`, затем подтянуть базу только fast-forward'ом (`git fetch origin <base>:<base>`, если ветка не checked out, или `git merge --ff-only origin/<base>` в чистой папке, где она checked out), и создавать worktree от свежего `origin/<base>`. Если fast-forward невозможен или папка грязная, не делать merge/rebase/reset/stash: создать worktree от `origin/<base>` и сказать об этом пользователю. `source_branch` в `start_session` передавай только после этого обновления. Это же правило передавай в задание подчату, который сам создаёт ветки.
 - Модель подчата: **Opus 5.5** (`claude-opus-5-5`). Если модель самого координатора ниже Opus, сначала запусти сессию, потом вызови `set_session_model` с `claude-opus-5-5` (смена действует со следующего хода подчата).
 - Effort подчата выбираешь ты по сложности задачи (`set_session_effort`, если нужно).
 - Название подчата понятное: что за задача, в нескольких словах. Неясное название переименовывай (`set_session_title`).
